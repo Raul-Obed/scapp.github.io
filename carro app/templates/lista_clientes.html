@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Clientes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Clientes</h1>
+        <div class="options">
+            <a href="{{ url_for('agregar_cliente') }}" class="btn">Agregar Clientes</a>
+            <a href="{{ url_for('buscar_cliente') }}" class="btn">Buscar Clientes</a>
+            <a href="{{ url_for('logout') }}" class="btn">Cerrar Sesión</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Modelo del Carro</th>
+                    <th>Trabajo Realizado</th>
+                    <th>Costo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente.nombre }}</td>
+                    <td>{{ cliente.modelo_carro }}</td>
+                    <td>{{ cliente.trabajo_realizado }}</td>
+                    <td>{{ cliente.costo }}</td>
+                    <td><a href="{{ url_for('eliminar_cliente', id=cliente.id) }}">Eliminar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
